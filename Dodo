@@ -1413,7 +1413,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     })();
 
     // =========================================================================
-    // 4. التنقل بين المراحل والتفاعلات
+‎    // 4. التنقل بين المراحل والتفاعلات
     // =========================================================================
     function navigateTo(stage, pageIndex = 0) {
       appState.stage = stage;
@@ -1444,6 +1444,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
 
       renderApp();
+      dockCandyBar(stage === 'book' && appState.bookPageIndex === 6);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1455,6 +1456,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       if (val === CORRECT_PASSCODE) {
         appState.lockError = false;
+        if (typeof startCandyMusic === 'function') {
+          startCandyMusic();
+        }
         navigateTo('birthday');
       } else {
         appState.lockError = true;
